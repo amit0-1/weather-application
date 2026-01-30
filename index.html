@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6dd5fa, #2980b9);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    .weather-container {
+      max-width: 400px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+    }
+    input {
+      padding: 10px;
+      width: 70%;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #27ae60;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2ecc71;
+    }
+    .weather-info {
+      margin-top: 20px;
+    }
+    .weather-info img {
+      width: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-container">
+    <h2>🌦 Weather App</h2>
+    <input type="text" id="locationInput" placeholder="Enter location...">
+    <button onclick="getWeather()">Get Weather</button>
+    
+    <div id="weatherResult" class="weather-info"></div>
+  </div>
+
+  <script>
+    async function getWeather() {
+      const location = document.getElementById("locationInput").value;
+      const url = `https://api.weatherapi.com/v1/current.json?key=e164c1d8a4df40e6b95180613250109&q=${location}&aqi=yes`;
+      
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Location not found");
+        const data = await response.json();
+        
+        document.getElementById("weatherResult").innerHTML = `
+          <h3>${data.location.name}, ${data.location.country}</h3>
+          <img src="${data.current.condition.icon}" alt="weather icon">
+          <p>🌡 Temperature: ${data.current.temp_c}°C</p>
+          <p>☁ Condition: ${data.current.condition.text}</p>
+          <p>💨 Wind: ${data.current.wind_kph} kph</p>
+          <p>💧 Humidity: ${data.current.humidity}%</p>
+        `;
+      } catch (error) {
+        document.getElementById("weatherResult").innerHTML = `<p>${error.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
